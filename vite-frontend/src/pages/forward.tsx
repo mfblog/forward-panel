@@ -31,7 +31,7 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 
-import AdminLayout from "@/layouts/admin";
+
 import { 
   createForward, 
   getForwardList, 
@@ -138,13 +138,13 @@ export default function ForwardPage() {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
   
-  // 显示模式状态 - 从localStorage读取，默认为分类显示
+  // 显示模式状态 - 从localStorage读取，默认为平铺显示
   const [viewMode, setViewMode] = useState<'grouped' | 'direct'>(() => {
     try {
       const savedMode = localStorage.getItem('forward-view-mode');
-      return (savedMode as 'grouped' | 'direct') || 'grouped';
+      return (savedMode as 'grouped' | 'direct') || 'direct';
     } catch {
-      return 'grouped';
+      return 'direct';
     }
   });
   
@@ -1338,26 +1338,25 @@ export default function ForwardPage() {
 
   if (loading) {
     return (
-      <AdminLayout>
+      
         <div className="flex items-center justify-center h-64">
           <div className="flex items-center gap-3">
             <Spinner size="sm" />
             <span className="text-default-600">正在加载...</span>
           </div>
         </div>
-      </AdminLayout>
+      
     );
   }
 
   const userGroups = groupForwardsByUserAndTunnel();
 
   return (
-    <AdminLayout>
+    
       <div className="px-3 lg:px-6 py-8">
         {/* 页面头部 */}
         <div className="flex items-center justify-between mb-6">
           <div className="flex-1">
-            <h1 className="text-2xl font-bold text-foreground">转发管理</h1>
           </div>
           <div className="flex items-center gap-3">
             {/* 显示模式切换按钮 */}
@@ -1548,8 +1547,10 @@ export default function ForwardPage() {
         <Modal 
           isOpen={modalOpen}
           onOpenChange={setModalOpen}
-          size="lg"
+          size="2xl"
           scrollBehavior="outside"
+          backdrop="blur"
+          placement="center"
         >
           <ModalContent>
             {(onClose) => (
@@ -1679,8 +1680,10 @@ export default function ForwardPage() {
         <Modal 
           isOpen={deleteModalOpen}
           onOpenChange={setDeleteModalOpen}
-          size="sm"
-          scrollBehavior="outside"
+          size="2xl"
+        scrollBehavior="outside"
+        backdrop="blur"
+        placement="center"
         >
           <ModalContent>
             {(onClose) => (
@@ -1751,8 +1754,11 @@ export default function ForwardPage() {
             setSelectedTunnelForExport(null);
             setExportData('');
           }} 
-          size="2xl" 
-          scrollBehavior="outside"
+          
+          size="2xl"
+        scrollBehavior="outside"
+        backdrop="blur"
+        placement="center"
         >
           <ModalContent>
             <ModalHeader className="flex flex-col gap-1">
@@ -1871,8 +1877,11 @@ export default function ForwardPage() {
         <Modal 
           isOpen={importModalOpen} 
           onClose={() => setImportModalOpen(false)} 
-          size="3xl" 
-          scrollBehavior="outside"
+          
+          size="2xl"
+        scrollBehavior="outside"
+        backdrop="blur"
+        placement="center"
         >
           <ModalContent>
             <ModalHeader className="flex flex-col gap-1">
@@ -2008,8 +2017,11 @@ export default function ForwardPage() {
         <Modal 
           isOpen={diagnosisModalOpen}
           onOpenChange={setDiagnosisModalOpen}
-          size="3xl"
-          scrollBehavior="outside"
+          
+          size="2xl"
+        scrollBehavior="outside"
+        backdrop="blur"
+        placement="center"
         >
           <ModalContent>
             {(onClose) => (
@@ -2144,6 +2156,6 @@ export default function ForwardPage() {
           </ModalContent>
         </Modal>
       </div>
-    </AdminLayout>
+    
   );
 } 

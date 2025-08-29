@@ -7,7 +7,6 @@ import { Input } from "@heroui/input";
 import { toast } from 'react-hot-toast';
 
 import { Logo } from '@/components/icons';
-import { ThemeSwitch } from '@/components/theme-switch';
 import { updatePassword } from '@/api';
 import { safeLogout } from '@/utils/logout';
 import { siteConfig } from '@/config/site';
@@ -243,7 +242,7 @@ export default function AdminLayout({
   );
 
   return (
-    <div className={`flex ${isMobile ? 'min-h-screen' : 'h-screen'} bg-gray-50 dark:bg-black`}>
+          <div className={`flex ${isMobile ? 'min-h-screen' : 'h-screen'} bg-gray-100 dark:bg-black`}>
       {/* 移动端遮罩层 */}
       {isMobile && mobileMenuVisible && (
         <div 
@@ -312,12 +311,12 @@ export default function AdminLayout({
             <p className="text-xs text-gray-400 dark:text-gray-500">
               Powered by{' '}
               <a 
-                href="https://github.com/bqlpfy/forward-panel" 
+                href="https://github.com/bqlpfy/flux-panel" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
               >
-                哆啦A梦
+                flux-panel
               </a>
             </p>
           </div>
@@ -345,9 +344,7 @@ export default function AdminLayout({
           </div>
 
           <div className="flex items-center gap-3">
-            <ThemeSwitch />
-            
-                         {/* 用户菜单 */}
+            {/* 用户菜单 */}
              <Dropdown placement="bottom-end">
                <DropdownTrigger>
                  <Button variant="light" className="text-sm font-medium text-foreground">
@@ -400,8 +397,10 @@ export default function AdminLayout({
           onOpenChange();
           resetPasswordForm();
         }}
-        size={isMobile ? 'full' : 'md'}
-        scrollBehavior="inside"
+        size="2xl"
+        scrollBehavior="outside"
+        backdrop="blur"
+        placement="center"
       >
                  <ModalContent>
            {(onClose: () => void) => (
